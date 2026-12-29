@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
+import jakarta.validation.constraints.AssertTrue;
 
 public record PokemonRequest(
 
@@ -42,4 +43,8 @@ public record PokemonRequest(
         @NotNull(message = "El entrenador es obligatorio")
         Long entrenadorId
 ) {
+        @AssertTrue(message = "El segundo tipo debe ser diferente al primero")
+        public boolean isTiposDiferentes() {
+            return tipo == null || !tipo.equalsIgnoreCase(tipoSecundario);
+    }
 }

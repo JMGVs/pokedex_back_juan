@@ -1,0 +1,1 @@
+UPDATE pokemon SET imagen_url = 'assets/pokemon/pikachu.png' WHERE nombre = 'Pikachu';
