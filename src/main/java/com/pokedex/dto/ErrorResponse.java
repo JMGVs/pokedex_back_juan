@@ -1,0 +1,6 @@
+package com.pokedex.dto;
+
+import java.util.Map;
+
+public record ErrorResponse(int estado, String mensaje, Map<String, String> errores) {
+}
