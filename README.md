@@ -20,7 +20,7 @@ La página web está en
 En pgAdmin o en psql, con el usuario `postgres`:
 
 ```sql
-CREATE DATABASE pokedex;
+CREATE DATABASE juan_pokedex;
 ```
 
 Solo se crea vacía. Las tablas, los 3 entrenadores y los 15 Pokémon se agregan
@@ -35,17 +35,22 @@ cd pokedex_back_juan
 
 **3. Poner la contraseña e iniciar**
 
-En PowerShell, con la contraseña del usuario `postgres` de su propia
-computadora:
+En PowerShell, dentro de la carpeta `pokedex_back_juan`, con la contraseña del
+usuario `postgres` de su propia computadora:
 
 ```powershell
 $env:DB_PASSWORD = "su_contraseña"
 .\mvnw.cmd spring-boot:run
 ```
 
+El puerto 8080 debe estar libre.
+
 **4. Comprobar que funciona**
 
 Abrir [http://localhost:8080/api/pokemon](http://localhost:8080/api/pokemon).
 Debe mostrar la lista de Pokémon.
 
-La colección de Postman está en la carpeta `postman`.
+## Postman
+
+La colección está en la carpeta `postman`. En "Editar nivel" y "Eliminar
+pokemon", cambiar el `4` de la ruta por el id que devuelve "Registrar pokemon".
